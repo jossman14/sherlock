@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const API = process.env.NEXT_PUBLIC_API_BASE ?? "";
@@ -161,9 +162,10 @@ export function Scanner() {
   return (
     <main className="space-y-10">
       {/* ── Hero + kolom pencarian ───────────────────────────────── */}
-      <section className="pt-6 sm:pt-12">
+      <section className="grid items-center gap-12 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div>
         <p className="eyebrow">Sherlock · {total || 400}+ situs</p>
-        <h1 className="display mt-4 text-[clamp(2.4rem,1.2rem+5vw,4.5rem)]">
+        <h1 className="display mt-4 text-[clamp(2.4rem,1.2rem+5vw,3.5rem)]">
           Satu username,
           <br />
           <span className="text-[var(--accent)]">jejaknya di mana-mana.</span>
@@ -223,6 +225,15 @@ export function Scanner() {
           />
           Sertakan situs bertanda NSFW
         </label>
+        </div>
+        <Image
+          src="/ilustrasi.webp"
+          alt=""
+          width={1120}
+          height={1400}
+          unoptimized
+          className="hidden h-auto w-full rounded-[var(--r-1)] lg:block"
+        />
       </section>
 
       {galat && (
